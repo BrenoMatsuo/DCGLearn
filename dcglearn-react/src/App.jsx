@@ -1,0 +1,40 @@
+
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import StudentDashboard from './pages/StudentDashboard';
+import TeacherDashboard from './pages/TeacherDashboard';
+import CreateCourse from './pages/CreateCourse';
+import ManageCourses from './pages/ManageCourses';
+// Import các trang khác khi bạn làm xong (ví dụ bên dưới)
+// import Dashboard from './pages/Dashboard';
+// import Register from './pages/Register';
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        {/* 1. Trang mặc định là Login */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        
+        {/* 2. Đường dẫn / trỏ về login nếu chưa làm trang Home */}
+        <Route path="/" element={<Navigate to="/login" />} />
+
+        {/* 3. Sau này bạn thêm các trang mới tại đây */}
+        <Route path="/dashboard-student" element={<StudentDashboard />} />
+        <Route path="/dashboard-teacher" element={<TeacherDashboard />} />
+        <Route path="/manage-courses" element={<ManageCourses />} />
+        <Route path="/create-course" element={<CreateCourse />} />
+        <Route path="/edit-course/:id" element={<CreateCourse />} />
+        {/* <Route path="/dashboard" element={<Dashboard />} /> */}
+        {/* <Route path="/register" element={<Register />} /> */}
+        
+        {/* 4. Trang 404 nếu người dùng nhập sai link */}
+        <Route path="*" element={<div className="p-10 text-center text-2xl">404 - Không tìm thấy trang</div>} />
+      </Routes>
+    </Router>
+  );
+}
+
+export default App

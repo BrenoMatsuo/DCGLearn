@@ -3,76 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - DCGLearn</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>Hệ thống Quản trị - DCGLearn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
     <link rel="stylesheet" href="style.css">
+    
     <style>
-        .admin-container {
-            margin-top: 40px;
+        body {
+            background-color: #FBFCFE;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
         }
-        .admin-card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
-        }
-        .user-table {
+
+        /* --- PHẦN GIAO DIỆN TẬN DỤNG TỪ DASHBOARD-TEACHER.HTML --- */
+        
+        .nav-container { 
+            background: white; 
+            border-bottom: 1px solid #F1F5F9; 
+            padding: 15px 0; 
+            position: fixed;
+            top: 0;
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
+            z-index: 100;
         }
-        .user-table th, .user-table td {
-            text-align: left;
-            padding: 15px;
-            border-bottom: 1px solid #f0f0f0;
+        
+        .dashboard-main { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 120px 20px 40px 20px; 
         }
-        .user-table th {
-            font-weight: 700;
-            color: var(--text-gray);
-            font-size: 14px;
-            text-transform: uppercase;
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
         }
-        .role-badge-admin {
-            padding: 4px 10px;
-            border-radius: 5px;
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 20px; /* rounded-3xl/2xl */
+            border: 1px solid #F1F5F9;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        /* --- PHẦN BỐ CỤC THEO ẢNH MOCKUP (IMAGE_15.PNG) --- */
+
+        /* CSS các Badge màu vai trò thông minh trong bảng */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 9999px;
             font-size: 12px;
             font-weight: 700;
         }
-        .role-admin { background: #fee2e2; color: #991b1b; }
-        .role-teacher { background: #fef9c3; color: #854d0e; }
-        .role-student { background: #dcfce7; color: #166534; }
-        
-        .action-btns {
-            display: flex;
-            gap: 10px;
+        .badge-admin { background-color: #FEF2F2; color: #EF4444; border: 1px solid #FEE2E2; }
+        .badge-teacher { background-color: #FFF9DB; color: #F08C00; border: 1px solid #FFE3E3; }
+        .badge-student { background-color: #EFF6FF; color: #3B82F6; border: 1px solid #DBEAFE; }
+
+        /* Khung quản trị người dùng sạch đẹp (rounded-3xl) */
+        .table-container {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid #F1F5F9;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            overflow-x: auto;
         }
-        .btn-sm {
-            padding: 8px 12px;
-            font-size: 13px;
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 800px; /* Đảm bảo bảng không bị vỡ trên màn hình nhỏ */
         }
+
+        .admin-table th {
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 16px 24px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .admin-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .admin-table tr:hover {
+            background-color: #F8FAFC;
+        }
+
+        /* Nút hành động dạng Icon nền trắng (rounded-xl) */
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-edit { background-color: #F1F5F9; color: #475569; }
+        .btn-edit:hover { background-color: #E2E8F0; color: #1E293B; }
+        .btn-delete { background-color: #FEF2F2; color: #EF4444; }
+        .btn-delete:hover { background-color: #FEE2E2; color: #DC2626; }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container navbar">
-            <div class="logo">
+
+    <header class="nav-container">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            
+            <div class="logo" style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: #2563EB;">
                 <i class="fas fa-graduation-cap"></i>
-                <span>DCG<span>Learn</span></span>
+                <span>DCG<span style="color: #475569;">Learn</span></span>
             </div>
-            <nav>
-                <a href="dashboard-admin.html" class="active">Quản trị</a>
-                <div class="user-profile">
-                    <div class="user-dropdown">
-                        <button class="user-dropbtn" id="userMenuBtn">
-                            <i class="far fa-user-circle"></i>
+            
+            <nav style="display: flex; align-items: center; gap: 30px;">
+                <a href="#" class="active" style="text-decoration: none; color: #2563EB; font-weight: 600; font-size: 15px;">Quản trị</a>
+                
+                <div style="display: flex; align-items: center; gap: 18px;">
+                    <a href="#" style="color: #94A3B8; font-size: 18px; position: relative;">
+                        <i class="far fa-bell"></i>
+                        <span style="width: 8px; height: 8px; background: #EF4444; border-radius: 50%; position: absolute; top: -1px; right: -1px; border: 2px solid white;"></span>
+                    </a>
+                    
+                    <div class="user-menu" style="position: relative; cursor: pointer;">
+                        <button id="userMenuBtn" style="background: #F1F5F9; border: none; padding: 8px 16px; border-radius: 12px; font-weight: 600; color: #334155; display: flex; align-items: center; gap: 10px; font-family: inherit;">
+                            <i class="far fa-user-circle" style="font-size: 18px;"></i>
                             <span id="navUserName">Admin</span>
-                            <i class="fas fa-chevron-down" style="font-size: 12px; margin-left: 5px;"></i>
+                            <i class="fas fa-chevron-down" style="font-size: 12px; opacity: 0.5;"></i>
                         </button>
-                        <div class="dropdown-content" id="userDropdown">
-                            <a href="viewprofile.html"><i class="fas fa-user"></i> Hồ sơ của tôi</a>
-                            <a href="#" id="logoutBtn" style="color: #ff4d4f;"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        
+                        <div id="userDropdown" class="dropdown-content" style="display: none; position: absolute; right: 0; top: 50px; background: white; min-width: 180px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-radius: 12px; overflow: hidden; z-index: 100; border: 1px solid #F1F5F9;">
+                            <a href="/profile" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: #334155; text-decoration: none; font-size: 14px;">
+                                <i class="far fa-user"></i> Hồ sơ của tôi
+                            </a>
+                            <a href="#" id="logoutBtnNav" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: #EF4444; text-decoration: none; font-size: 14px; border-top: 1px solid #F1F5F9;">
+                                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -80,122 +178,206 @@
         </div>
     </header>
 
-    <main class="container admin-container">
-        <div class="admin-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 class="section-title" style="margin-bottom: 0;">Quản lý người dùng</h2>
-                <div class="stats-mini" style="display: flex; gap: 20px;">
-                    <div><strong id="totalUsers">0</strong> Người dùng</div>
+    <main class="dashboard-main">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div>
+                <h1 style="font-size: 26px; font-weight: 800; color: #1E293B; margin: 0;">Hệ thống quản trị</h1>
+                <p style="color: #64748B; margin: 5px 0 0 0; font-size: 14px;">Chúc bạn một ngày làm việc hiệu quả và tràn đầy năng lượng.</p>
+            </div>
+            <button id="logoutBtnMain" style="background: #white; color: #475569; border: 1px solid #E2E8F0; padding: 10px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="border-color: #DBEAFE;">
+                <div class="stat-icon" style="background: #EEF2FF; color: #2563EB; border: 1px solid #DBEAFE;"><i class="fas fa-users"></i></div>
+                <div>
+                    <div style="font-size: 14px; color: #64748B; font-weight: 500;">Tổng thành viên</div>
+                    <div style="font-size: 26px; font-weight: 800; color: #1E293B; margin-top: 2px;" id="totalUsersCount">--</div>
                 </div>
             </div>
-
-            <div style="overflow-x: auto;">
-                <table class="user-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Họ tên</th>
-                            <th>Email</th>
-                            <th>Vai trò</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="userTableBody">
-                        <tr>
-                            <td colspan="5" style="text-align: center;">Đang tải dữ liệu...</td>
-                        </tr>
-                    </tbody>
-                </table>
+            
+            <div class="stat-card" style="border-color: #FFF9DB;">
+                <div class="stat-icon" style="background: #FFF9DB; color: #F08C00; border: 1px solid #FFE3E3;"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div>
+                    <div style="font-size: 14px; color: #64748B; font-weight: 500;">Giảng viên</div>
+                    <div style="font-size: 26px; font-weight: 800; color: #1E293B; margin-top: 2px;" id="teacherCount">--</div>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="border-color: #D1FAE5;">
+                <div class="stat-icon" style="background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9;"><i class="fas fa-user-graduate"></i></div>
+                <div>
+                    <div style="font-size: 14px; color: #64748B; font-weight: 500;">Học viên năng động</div>
+                    <div style="font-size: 26px; font-weight: 800; color: #1E293B; margin-top: 2px;" id="studentCount">--</div>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="border-color: #E9D5FF;">
+                <div class="stat-icon" style="background: #FAF5FF; color: #9333EA; border: 1px solid #E9D5FF;"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                    <div style="font-size: 14px; color: #64748B; font-weight: 500;">Tổng khóa học</div>
+                    <div style="font-size: 26px; font-weight: 800; color: #1E293B; margin-top: 2px;" id="courseCount">--</div>
+                </div>
             </div>
         </div>
+
+        <div style="margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: #1E293B; margin: 0; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-list-ul style-color: #2563EB;"></i> Quản lý danh sách người dùng
+            </h2>
+        </div>
+
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>IDNgười dùng</th>
+                        <th>Họ và tên</th>
+                        <th>Email hệ thống</th>
+                        <th>Vai trò</th>
+                        <th style="text-align: right;">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #64748B; padding: 40px;">
+                            <i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Đang kết nối dữ liệu máy chủ...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
     </main>
 
-    <script src="script.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', () => {
             const token = localStorage.getItem('token');
-            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const userStr = localStorage.getItem('user');
 
-            if (!token || user.role !== 'Admin') {
-                alert('Bạn không có quyền truy cập trang này.');
-                window.location.href = 'dashboard.html';
+            if (!token || !userStr) {
+                window.location.href = 'index.html';
                 return;
             }
 
-            document.getElementById('navUserName').textContent = user.name;
-
-            try {
-                const response = await fetch('/api/user/all', {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await response.json();
-
-                if (response.ok) {
-                    const users = data.users;
-                    document.getElementById('totalUsers').textContent = users.length;
-                    const tbody = document.getElementById('userTableBody');
-                    tbody.innerHTML = '';
-
-                    users.forEach(u => {
-                        let roleClass = 'role-student';
-                        if (u.role === 'Admin') roleClass = 'role-admin';
-                        if (u.role === 'Teacher') roleClass = 'role-teacher';
-
-                        const tr = document.createElement('tr');
-                        tr.innerHTML = `
-                            <td>#${u.id}</td>
-                            <td>${u.name}</td>
-                            <td>${u.email}</td>
-                            <td><span class="role-badge-admin ${roleClass}">${u.role}</span></td>
-                            <td class="action-btns">
-                                <button class="btn-outline btn-sm" onclick="editUser(${u.id})">
-                                    <i class="fas fa-user-edit"></i> Sửa
-                                </button>
-                                <button class="btn-outline btn-sm" style="color: #ff4d4f; border-color: #ff4d4f;" onclick="deleteUser(${u.id})">
-                                    <i class="fas fa-trash"></i> Xóa
-                                </button>
-                            </td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                } else {
-                    alert('Lỗi: ' + data.message);
-                }
-            } catch (error) {
-                console.error('Lỗi khi tải danh sách người dùng:', error);
+            const user = JSON.parse(userStr);
+            // Chuẩn hóa check role chữ thường/chữ hoa giống file login
+            const userRole = (user.role || "").trim().toLowerCase();
+            if (userRole !== 'admin') {
+                alert('Tài khoản không có quyền truy cập quản trị viên!');
+                window.location.href = 'index.html';
+                return;
             }
 
-            // Dropdown logic
+            // Hiển thị tên Admin lên Navbar
+            if (document.getElementById('navUserName')) {
+                document.getElementById('navUserName').textContent = user.name || 'Admin';
+            }
+
+            async function loadUsers() {
+                try {
+                    const response = await fetch('/api/user/all', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        const users = data.users || [];
+                        const tbody = document.getElementById('userTableBody');
+                        
+                        // Tính toán số lượng để đổ vào các Stats Grid màu
+                        const total = users.length;
+                        const teachers = users.filter(u => (u.role || '').toLowerCase().trim() === 'teacher').length;
+                        const students = users.filter(u => (u.role || '').toLowerCase().trim() === 'student').length;
+                        
+                        // Giả định dữ liệu khóa học vì API của bạn chưa có, tôi điền mẫu
+                        const courses = 12; 
+
+                        document.getElementById('totalUsersCount').textContent = total;
+                        document.getElementById('teacherCount').textContent = teachers;
+                        document.getElementById('studentCount').textContent = students;
+                        document.getElementById('courseCount').textContent = courses;
+
+                        if (total === 0) {
+                            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748B;">Hệ thống chưa có người dùng nào.</td></tr>`;
+                            return;
+                        }
+
+                        tbody.innerHTML = users.map(u => {
+                            // Xử lý Badge phân vai trò dạng Icon nền màu đổ theo đúng vai trò của bạn
+                            let roleBadge = `<span class="badge badge-student"><i class="fas fa-user-graduate"></i>Học viên</span>`;
+                            const r = (u.role || '').toLowerCase().trim();
+                            if (r === 'admin') {
+                                roleBadge = `<span class="badge badge-admin"><i class="fas fa-user-shield"></i>Quản trị viên</span>`;
+                            } else if (r === 'teacher') {
+                                roleBadge = `<span class="badge badge-teacher"><i class="fas fa-chalkboard-teacher"></i>Giảng viên</span>`;
+                            }
+
+                            return `
+                                <tr>
+                                    <td style="font-family: monospace; color: #2563EB; font-weight: 600;">#${u.id ? u.id.substring(0, 8).toUpperCase() : 'N/A'}</td>
+                                    <td style="font-weight: 600; color: #1E293B;">${u.name || 'Chưa cập nhật'}</td>
+                                    <td>${u.email}</td>
+                                    <td>${roleBadge}</td>
+                                    <td style="text-align: right;">
+                                        <div style="display: inline-flex; gap: 8px;">
+                                            <button onclick="editUser('${u.id}')" class="action-btn btn-edit" title="Chỉnh sửa / Đổi mật khẩu">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                            <button onclick="deleteUser('${u.id}')" class="action-btn btn-delete" title="Xóa tài khoản">
+                                                <i class="far fa-trash-alt"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('');
+                    } else {
+                        alert('Không thể tải danh sách: ' + data.message);
+                    }
+                } catch (error) {
+                    console.error('Lỗi kết nối API lấy danh sách:', error);
+                }
+            }
+
+            loadUsers();
+
+            // Xử lý mở/đóng dropdown menu tài khoản
             const userMenuBtn = document.getElementById('userMenuBtn');
             const userDropdown = document.getElementById('userDropdown');
             if (userMenuBtn) {
                 userMenuBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    userDropdown.classList.toggle('show');
+                    userDropdown.style.display = userDropdown.style.display === 'block' ? 'none' : 'block';
                 });
             }
             window.addEventListener('click', () => {
-                if (userDropdown && userDropdown.classList.contains('show')) {
-                    userDropdown.classList.remove('show');
-                }
+                if (userDropdown) userDropdown.style.display = 'none';
             });
 
-            const logoutBtn = document.getElementById('logoutBtn');
-            if (logoutBtn) {
-                logoutBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
+            // Xử lý đăng xuất (Cho cả 2 nút: Nav và Nút phụ giống ảnh)
+            function performLogout() {
+                if (confirm("Bạn có chắc chắn muốn đăng xuất khỏi hệ thống quản trị viên không?")) {
                     localStorage.clear();
                     window.location.href = 'index.html';
-                });
+                }
             }
+            
+            document.getElementById('logoutBtnNav').addEventListener('click', performLogout);
+            document.getElementById('logoutBtnMain').addEventListener('click', performLogout);
         });
 
+        // HÀM CHỈNH SỬA / ĐỔI MẬT KHẨU
         function editUser(id) {
             window.location.href = `updatepw.html?id=${id}`;
         }
 
+        // HÀM XÓA NGƯỜI DÙNG
         async function deleteUser(id) {
-            if (confirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
+            if (confirm('Bạn chắc chắn muốn xóa vĩnh viễn người dùng này khỏi hệ thống không?')) {
                 const token = localStorage.getItem('token');
                 try {
                     const response = await fetch(`/api/user/${id}`, {
@@ -208,7 +390,7 @@
                         location.reload();
                     }
                 } catch (error) {
-                    console.error('Lỗi khi xóa người dùng:', error);
+                    console.error('Lỗi khi thực thi xóa người dùng:', error);
                 }
             }
         }

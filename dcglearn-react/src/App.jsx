@@ -6,6 +6,13 @@ import StudentDashboard from './pages/StudentDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
 import CreateCourse from './pages/CreateCourse';
 import ManageCourses from './pages/ManageCourses';
+import EnrolledCourses from './pages/EnrolledCourses';
+import ViewCourseList from './pages/ViewCourseList';
+import UpdatePass from './pages/UpdatePass';
+import ManageUsers from './pages/ManageUsers';
+import AdminAnalytics from './pages/AdminAnalytics';
+import ManageLessons from './pages/ManageLessons';
+import ManageAssessments from './pages/ManageAssessments';
 // Import các trang khác khi bạn làm xong (ví dụ bên dưới)
 // import Dashboard from './pages/Dashboard';
 // import Register from './pages/Register';
@@ -27,6 +34,13 @@ function App() {
         <Route path="/manage-courses" element={<ManageCourses />} />
         <Route path="/create-course" element={<CreateCourse />} />
         <Route path="/edit-course/:id" element={<CreateCourse />} />
+        <Route path="/enrolled-courses" element={<EnrolledCourses />} />
+        <Route path="/available-courses" element={<ViewCourseList />} />
+        <Route path="/change-password" element={<UpdatePass />} />
+        <Route path="/admin/manage-users" element={<ManageUsers />} />
+        <Route path="/admin/analytics" element={<AdminAnalytics />} />
+        <Route path="/teacher/courses/:courseId/lessons" element={<ManageLessons />} />
+        <Route path="/teacher/courses/:courseId/assessments" element={<ManageAssessments />} />
         {/* <Route path="/dashboard" element={<Dashboard />} /> */}
         {/* <Route path="/register" element={<Register />} /> */}
         

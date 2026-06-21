@@ -41,26 +41,26 @@ const ManageCourses = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa khóa học này không? Hành động này không thể hoàn tác.")) return;
+  if (!window.confirm("Bạn có chắc chắn muốn xóa khóa học này không?")) return;
 
-    try {
-      const token = localStorage.getItem('token');
-      const response = await fetch(`/api/courses/${id}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/courses/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
 
-      if (response.ok) {
-        setCourses(courses.filter(c => c.course_id !== id));
-        alert("Đã xóa khóa học thành công!");
-      } else {
-        const err = await response.json();
-        alert("Lỗi: " + err.message);
-      }
-    } catch (error) {
-      alert("Lỗi kết nối khi xóa.");
+    if (response.ok) {
+      // ÉP KIỂU CẢ 2 BÊN VỀ STRING ĐỂ SO SÁNH CHUẨN XÁC
+      setCourses(prevCourses => prevCourses.filter(c => String(c.course_id) !== String(id)));
+      alert("Đã xóa khóa học thành công! 🎉");
+    } else {
+      alert("Xóa thất bại từ phía server.");
     }
-  };
+  } catch (error) {
+    console.error("Lỗi:", error);
+  }
+};
 
   if (!user) return null;
 
